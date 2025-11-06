@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commander - EMMEA Lunettes Connectées</title>
+    <link rel="stylesheet" href="../css/commander.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <a href="../html/index.html">
+              <img src="../images/logo.png" class="img-logo" alt="EMMEA Logo" />
+            </a>
+          </div>
+          <a href="../html/index.html" class="back-link">← Retour à l'accueil</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="checkout-page">
+      <div class="container">
+        <div class="checkout-header">
+          <h1 class="page-title">Finalisez votre commande</h1>
+          <div class="checkout-steps">
+            <div class="step active" data-step="1">
+              <span class="step-number">1</span>
+              <span class="step-label">Produit</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+              <span class="step-number">2</span>
+              <span class="step-label">Livraison</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+              <span class="step-number">3</span>
+              <span class="step-label">Paiement</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-content">
+          <div class="checkout-form">
+            <div class="form-section active" id="step1">
+              <h2 class="section-title">Choisissez votre modèle</h2>
+
+              <div class="product-selection">
+                <div
+                  class="product-option"
+                  data-product="kant"
+                  data-price="2500"
+                >
+                  <input type="radio" name="product" id="kant" value="kant" />
+                  <label for="kant">
+                    <div class="product-option-image">
+                      <img
+                        src="../images/lunette-de-soleil-polma-291166 (2).png"
+                        alt="Kant"
+                      />
+                      <span class="badge-collab">Collaboration</span>
+                    </div>
+                    <div class="product-option-info">
+                      <h3>EMMEA x Messika - Kant</h3>
+                      <p class="product-features">
+                        <span>✓ Design exclusif Messika</span>
+                        <span>✓ Édition limitée</span>
+                        <span>✓ Étui premium inclus</span>
+                      </p>
+                      <p class="product-price">2 500€</p>
+                    </div>
+                  </label>
+                </div>
+
+                <div
+                  class="product-option"
+                  data-product="bronson"
+                  data-price="750"
+                >
+                  <input
+                    type="radio"
+                    name="product"
+                    id="bronson"
+                    value="bronson"
+                  />
+                  <label for="bronson">
+                    <div class="product-option-image">
+                      <img src="../images/lunette2.png" alt="Bronson" />
+                      <span class="badge-new">Nouveauté</span>
+                    </div>
+                    <div class="product-option-info">
+                      <h3>EMMEA Classic - Bronson</h3>
+                      <p class="product-features">
+                        <span>✓ Performance maximale</span>
+                        <span>✓ Toutes fonctionnalités</span>
+                        <span>✓ Garantie 2 ans</span>
+                      </p>
+                      <p class="product-price">750€</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <button class="btn-next" onclick="nextStep(2)">
+                Continuer vers la livraison
+              </button>
+            </div>
+
+            <div class="form-section" id="step2">
+              <h2 class="section-title">Informations de livraison</h2>
+
+              <form class="delivery-form" id="deliveryForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">Prénom *</label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Nom *</label>
+                    <input type="text" id="lastName" name="lastName" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Téléphone *</label>
+                  <input type="tel" id="phone" name="phone" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="address">Adresse *</label>
+                  <input type="text" id="address" name="address" required />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="postalCode">Code postal *</label>
+                    <input
+                      type="text"
+                      id="postalCode"
+                      name="postalCode"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="city">Ville *</label>
+                    <input type="text" id="city" name="city" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="country">Pays *</label>
+                  <select id="country" name="country" required>
+                    <option value="">Sélectionnez un pays</option>
+                    <option value="FR" selected>France</option>
+                    <option value="BE">Belgique</option>
+                    <option value="CH">Suisse</option>
+                    <option value="LU">Luxembourg</option>
+                    <option value="MC">Monaco</option>
+                  </select>
+                </div>
+
+                <div class="delivery-options">
+                  <h3 class="subsection-title">Mode de livraison</h3>
+                  <div class="delivery-option">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      id="standard"
+                      value="standard"
+                      data-price="0"
+                      checked
+                    />
+                    <label for="standard">
+                      <div class="delivery-option-info">
+                        <div>
+                          <h4>Livraison standard</h4>
+                          <p>5-7 jours ouvrés</p>
+                        </div>
+                        <span class="delivery-price">Gratuit</span>
+                      </div>
+                    </label>
+                  </div>
+                  <div class="delivery-option">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      id="express"
+                      value="express"
+                      data-price="29"
+                    />
+                    <label for="express">
+                      <div class="delivery-option-info">
+                        <div>
+                          <h4>Livraison express</h4>
+                          <p>2-3 jours ouvrés</p>
+                        </div>
+                        <span class="delivery-price">29€</span>
+                      </div>
+                    </label>
+                  </div>
+                  <div class="delivery-option">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      id="premium"
+                      value="premium"
+                      data-price="49"
+                    />
+                    <label for="premium">
+                      <div class="delivery-option-info">
+                        <div>
+                          <h4>Livraison premium</h4>
+                          <p>24h - Livraison en mains propres</p>
+                        </div>
+                        <span class="delivery-price">49€</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </form>
+
+              <div class="form-actions">
+                <button class="btn-back" onclick="previousStep(1)">
+                  Retour
+                </button>
+                <button class="btn-next" onclick="nextStep(3)">
+                  Continuer vers le paiement
+                </button>
+              </div>
+            </div>
+
+            <div class="form-section" id="step3">
+              <h2 class="section-title">Paiement sécurisé</h2>
+
+              <div class="payment-methods">
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment"
+                    id="card"
+                    value="card"
+                    checked
+                  />
+                  <label for="card">
+                    <span class="payment-icon">💳</span>
+                    <span>Carte bancaire</span>
+                  </label>
+                </div>
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment"
+                    id="paypal"
+                    value="paypal"
+                  />
+                  <label for="paypal">
+                    <span class="payment-icon">🅿️</span>
+                    <span>PayPal</span>
+                  </label>
+                </div>
+                <div class="payment-method">
+                  <input type="radio" name="payment" id="apple" value="apple" />
+                  <label for="apple">
+                    <span class="payment-icon">🍎</span>
+                    <span>Apple Pay</span>
+                  </label>
+                </div>
+              </div>
+
+              <form class="payment-form" id="paymentForm">
+                <div class="form-group">
+                  <label for="cardNumber">Numéro de carte *</label>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    name="cardNumber"
+                    placeholder="1234 5678 9012 3456"
+                    maxlength="19"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="cardName">Nom sur la carte *</label>
+                  <input type="text" id="cardName" name="cardName" required />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="expiry">Date d'expiration *</label>
+                    <input
+                      type="text"
+                      id="expiry"
+                      name="expiry"
+                      placeholder="MM/AA"
+                      maxlength="5"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="cvv">CVV *</label>
+                    <input
+                      type="text"
+                      id="cvv"
+                      name="cvv"
+                      placeholder="123"
+                      maxlength="3"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-checkbox">
+                  <input type="checkbox" id="terms" required />
+                  <label for="terms">
+                    J'accepte les
+                    <a href="#">conditions générales de vente</a> et la
+                    <a href="#">politique de confidentialité</a>
+                  </label>
+                </div>
+
+                <div class="form-checkbox">
+                  <input type="checkbox" id="newsletter" />
+                  <label for="newsletter">
+                    Je souhaite recevoir les offres exclusives EMMEA
+                  </label>
+                </div>
+              </form>
+
+              <div class="form-actions">
+                <button class="btn-back" onclick="previousStep(2)">
+                  Retour
+                </button>
+                <button class="btn-submit" onclick="submitOrder()">
+                  <span class="btn-text">Finaliser la commande</span>
+                  <span class="btn-icon">🔒</span>
+                </button>
+              </div>
+
+              <div class="security-badges">
+                <span class="badge">🔒 Paiement sécurisé SSL</span>
+                <span class="badge">✓ Garantie satisfait ou remboursé</span>
+                <span class="badge">📦 Livraison assurée</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div class="summary-card">
+              <h3 class="summary-title">Récapitulatif</h3>
+
+              <div class="summary-product" id="selectedProduct">
+                <p class="summary-empty">Sélectionnez un produit</p>
+              </div>
+
+              <div class="summary-accessories" id="selectedAccessories"></div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-line">
+                <span>Sous-total</span>
+                <span id="subtotal">0€</span>
+              </div>
+
+              <div class="summary-line">
+                <span>Livraison</span>
+                <span id="deliveryCost">Gratuit</span>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="promo-code">
+                <input type="text" id="promoCode" placeholder="Code promo" />
+                <button class="btn-promo" onclick="applyPromo()">
+                  Appliquer
+                </button>
+              </div>
+
+              <div
+                class="summary-discount"
+                id="discountLine"
+                style="display: none"
+              >
+                <span>Réduction</span>
+                <span id="discount" class="discount-amount">-0€</span>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-total">
+                <span>Total</span>
+                <span id="total">0€</span>
+              </div>
+
+              <div class="summary-features">
+                <div class="summary-feature">
+                  <span class="feature-icon">✓</span>
+                  <span>Garantie 2 ans incluse</span>
+                </div>
+                <div class="summary-feature">
+                  <span class="feature-icon">✓</span>
+                  <span>Retour gratuit sous 30 jours</span>
+                </div>
+                <div class="summary-feature">
+                  <span class="feature-icon">✓</span>
+                  <span>Support client 24/7</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="trust-signals">
+              <div class="trust-item">
+                <span class="trust-icon">🏆</span>
+                <div>
+                  <h4>2000+ clients intéressés</h4>
+                  <p>Note moyenne: 4.9/5</p>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">🚚</span>
+                <div>
+                  <h4>Livraison rapide</h4>
+                  <p>Partout en France</p>
+                </div>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon">💎</span>
+                <div>
+                  <h4>Qualité premium</h4>
+                  <p>Made in France</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal" id="successModal">
+      <div class="modal-content">
+        <div class="modal-icon">✓</div>
+        <h2>Commande confirmée !</h2>
+        <p>
+          Merci pour votre commande. Un email de confirmation vous a été envoyé.
+        </p>
+        <p class="order-number">
+          Numéro de commande: <strong id="orderNumber"></strong>
+        </p>
+        <button class="btn-modal" onclick="closeModal()">
+          Retour à l'accueil
+        </button>
+      </div>
+    </div>
+
+    <script src="../js/commander.js"></script>
+  </body>
+</html>
